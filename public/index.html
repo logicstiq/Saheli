@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<meta name="theme-color" content="#0F5B4E" />
+<title>Saheli — Rural Health & Hygiene Helper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Sans+Gujarati:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  :root {
+    --pine:#0F5B4E; --pine-dk:#0A4238; --mint:#E5F4EE; --marigold:#F6A821;
+    --ink:#17302B; --muted:#5C7169; --paper:#F5FAF8; --line:#DCEAE4; --red:#C4382E;
+  }
+  body {
+    font-family:"Noto Sans","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati",system-ui,sans-serif;
+    background:var(--paper); color:var(--ink);
+  }
+  #app { max-width:520px; margin:0 auto; height:100dvh; display:flex; flex-direction:column; background:var(--paper); }
+
+  .hdr { padding:12px 16px; color:#fff; background-image:linear-gradient(135deg,var(--pine),var(--pine-dk)); }
+  .hdr-top { display:flex; align-items:center; gap:12px; }
+  .mark { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--marigold); color:var(--pine-dk); font-size:20px; flex:none; box-shadow:0 2px 0 rgba(0,0,0,.15); }
+  .hdr h1 { font-family:"Poppins",sans-serif; font-size:19px; font-weight:600; margin:0; line-height:1; }
+  .hdr h1 .dev { font-weight:500; opacity:.85; font-size:15px; }
+  .hdr p { margin:3px 0 0; font-size:11.5px; opacity:.85; }
+  .about { margin-left:auto; width:34px; height:34px; flex:none; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:#fff; border-radius:999px; font-size:16px; cursor:pointer; }
+  .selects { display:flex; gap:8px; margin-top:12px; }
+  .selects select { flex:1; appearance:none; background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:10px; padding:9px 10px; font-size:13.5px; font-family:inherit; }
+  .selects select option { color:#17302B; }
+
+  .thread { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:14px; -webkit-overflow-scrolling:touch; }
+  .welcome { display:flex; flex-direction:column; gap:16px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(86px,1fr)); gap:10px; }
+  .tile { display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 6px; background:#fff; border:1.5px solid var(--line); border-radius:16px; cursor:pointer; font-family:inherit; }
+  .tile:active { transform:scale(.97); }
+  .tile:hover { border-color:var(--marigold); box-shadow:0 4px 12px rgba(15,91,78,.1); }
+  .tile[disabled] { opacity:.5; }
+  .tile .ic { font-size:26px; line-height:1; }
+  .tile .lb { font-size:11.5px; font-weight:600; color:var(--muted); text-align:center; }
+
+  .row { display:flex; }
+  .row.right { justify-content:flex-end; }
+  .bubble { padding:11px 14px; border-radius:16px; font-size:15px; line-height:1.5; max-width:88%; word-wrap:break-word; }
+  .bubble.user { background:var(--pine); color:#fff; border-bottom-right-radius:5px; }
+  .bubble.bot { background:#fff; border:1px solid var(--line); border-bottom-left-radius:5px; }
+  .answer { display:flex; flex-direction:column; gap:8px; max-width:90%; }
+  .triage { display:inline-flex; align-items:center; gap:8px; align-self:flex-start; padding:6px 12px 6px 6px; border-radius:999px; font-size:12.5px; font-weight:700; }
+  .triage .tic { width:20px; height:20px; border-radius:999px; color:#fff; display:grid; place-items:center; font-size:12px; flex:none; }
+  .steps { margin:2px 0 0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+  .steps li { font-size:14.5px; line-height:1.45; }
+  .steps li::marker { color:var(--pine); font-weight:700; }
+  .seek { background:var(--mint); border-left:3px solid var(--pine); border-radius:8px; padding:9px 12px; font-size:13.5px; line-height:1.45; }
+  .seek b { color:var(--pine); }
+  .emerg { background:#FBE6E3; border:1.5px solid var(--red); border-radius:12px; padding:11px 13px; }
+  .emerg .et { color:var(--red); font-weight:700; font-size:13.5px; margin-bottom:8px; display:flex; align-items:center; gap:7px; }
+  .call { display:inline-flex; align-items:center; gap:8px; background:var(--red); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:10px 16px; border-radius:999px; }
+  .listen { align-self:flex-start; display:inline-flex; align-items:center; gap:6px; background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:5px 12px; font-size:12.5px; font-family:inherit; cursor:pointer; }
+  .listen:hover { border-color:var(--pine); color:var(--pine); }
+
+  .typing { background:#fff; border:1px solid var(--line); border-radius:16px; border-bottom-left-radius:5px; padding:14px 16px; display:flex; gap:5px; width:fit-content; }
+  .typing span { width:7px; height:7px; border-radius:999px; background:var(--pine); opacity:.4; animation:blink 1.2s infinite; }
+  .typing span:nth-child(2){ animation-delay:.2s; } .typing span:nth-child(3){ animation-delay:.4s; }
+
+  .composer { display:flex; gap:8px; padding:12px 16px; background:#fff; border-top:1px solid var(--line); align-items:center; }
+  .composer input { flex:1; border:1.5px solid var(--line); border-radius:999px; padding:12px 16px; font-size:15px; font-family:inherit; outline:none; min-width:0; }
+  .composer input:focus { border-color:var(--pine); }
+  .iconbtn { width:46px; height:46px; border:none; border-radius:999px; font-size:19px; cursor:pointer; flex:none; display:grid; place-items:center; }
+  .mic { background:var(--mint); color:var(--pine); border:1.5px solid var(--line); }
+  .mic.on { background:var(--red); color:#fff; border-color:var(--red); animation:pulse 1s infinite; }
+  .send { background:var(--pine); color:#fff; }
+  .send:disabled { background:#B5CABF; }
+
+  .disc { padding:10px 16px 14px; font-size:11px; line-height:1.4; color:var(--muted); text-align:center; background:#fff; }
+
+  .overlay { position:fixed; inset:0; background:rgba(10,40,34,.55); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .overlay.show { display:flex; }
+  .modal { background:#fff; border-radius:20px; max-width:420px; width:100%; padding:22px; box-shadow:0 20px 50px rgba(0,0,0,.3); }
+  .modal .mtitle { font-family:"Poppins",sans-serif; font-size:18px; font-weight:600; color:var(--pine); margin:0 0 6px; display:flex; align-items:center; gap:8px; }
+  .modal .mbody { font-size:14.5px; line-height:1.55; color:var(--ink); }
+  .modal .mnote { font-size:12px; color:var(--muted); margin-top:12px; }
+  .modal .mok { margin-top:18px; width:100%; border:none; background:var(--pine); color:#fff; font-family:inherit; font-weight:600; font-size:15px; padding:13px; border-radius:12px; cursor:pointer; }
+
+  @keyframes blink { 0%,60%,100%{ opacity:.3; } 30%{ opacity:1; } }
+  @keyframes pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(196,56,46,.5);} 50%{ box-shadow:0 0 0 8px rgba(196,56,46,0);} }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hdr">
+    <div class="hdr-top">
+      <div class="mark">❤</div>
+      <div>
+        <h1>Saheli <span class="dev">सहेली</span></h1>
+        <p id="tagline"></p>
+      </div>
+      <button class="about" id="about" aria-label="About and safety">ⓘ</button>
+    </div>
+    <div class="selects">
+      <select id="lang" aria-label="Language"></select>
+      <select id="region" aria-label="Region"></select>
+    </div>
+  </header>
+  <div class="thread" id="thread"></div>
+  <div class="composer">
+    <button class="iconbtn mic" id="mic" aria-label="Speak">🎤</button>
+    <input id="input" type="text" />
+    <button class="iconbtn send" id="send" aria-label="Send">➤</button>
+  </div>
+  <footer class="disc" id="disc"></footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 class="mtitle" id="mtitle">ⓘ</h2>
+    <div class="mbody" id="mbody"></div>
+    <div class="mnote" id="mnote"></div>
+    <button class="mok" id="mok"></button>
+  </div>
+</div>
+
+<script>
+const LANGUAGES = ["English","हिन्दी (Hindi)","বাংলা (Bengali)","मराठी (Marathi)","తెలుగు (Telugu)","தமிழ் (Tamil)","ગુજરાતી (Gujarati)","ಕನ್ನಡ (Kannada)","മലയാളം (Malayalam)","ਪੰਜਾਬੀ (Punjabi)","ଓଡ଼ିଆ (Odia)","অসমীয়া (Assamese)","اردو (Urdu)"];
+function langName(v){ const m=v.match(/\(([^)]+)\)/); return m?m[1]:v; }
+
+const BCP47 = { English:"en-IN", Hindi:"hi-IN", Bengali:"bn-IN", Marathi:"mr-IN", Telugu:"te-IN", Tamil:"ta-IN", Gujarati:"gu-IN", Kannada:"kn-IN", Malayalam:"ml-IN", Punjabi:"pa-IN", Odia:"or-IN", Assamese:"as-IN", Urdu:"ur-IN" };
+function bcp47(){ return BCP47[langName(state.lang)] || "en-IN"; }
+
+const REGIONS = ["All India","Andhra Pradesh","Assam","Bihar","Chhattisgarh","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Odisha","Punjab","Rajasthan","Tamil Nadu","Telangana","Uttar Pradesh","Uttarakhand","West Bengal","North East India"];
+
+const TOPICS = [
+  { ic:"🧼", lb:"Handwashing", q:"How and when should I wash my hands properly?" },
+  { ic:"💧", lb:"Safe water", q:"How do I make my drinking water safe at home?" },
+  { ic:"🚽", lb:"Sanitation", q:"Why is using a toilet important and how do I keep it clean?" },
+  { ic:"🤒", lb:"Fever & cold", q:"Someone in my family has fever and cold. What should I do at home?" },
+  { ic:"💩", lb:"Diarrhea & ORS", q:"My child has loose motions. How do I make and give ORS at home?" },
+  { ic:"🦟", lb:"Mosquito diseases", q:"How do I protect my family from malaria and dengue?" },
+  { ic:"🤰", lb:"Pregnancy care", q:"What care and checkups does a pregnant woman need?" },
+  { ic:"👶", lb:"Baby & child", q:"How do I keep my newborn baby healthy and clean?" },
+  { ic:"🩸", lb:"Period hygiene", q:"How do I stay clean and healthy during my periods?" },
+  { ic:"🥗", lb:"Nutrition", q:"What simple local foods keep my family strong and healthy?" },
+  { ic:"💉", lb:"Vaccines", q:"Which vaccines does my child need and when?" },
+  { ic:"🏥", lb:"Govt schemes", q:"What free government health services and schemes can my family use?" },
+];
+
+const TRI = {
+  home:   { color:"#1E7A5F", ic:"✓", en:"Safe to manage at home" },
+  watch:  { color:"#C77700", ic:"!", en:"Watch closely at home" },
+  urgent: { color:"#C4382E", ic:"⚠", en:"See a health worker now" },
+};
+
+// UI chrome translated for languages we are confident about; English fallback otherwise.
+// NOTE: have a native speaker review these before serving real users (see README).
+const STR = {
+  tagline:{ English:"Your village health & hygiene helper", Hindi:"आपका गाँव स्वास्थ्य और स्वच्छता सहायक", Bengali:"আপনার গ্রামের স্বাস্থ্য ও পরিচ্ছন্নতা সহায়ক", Marathi:"तुमचा गाव आरोग्य व स्वच्छता सहाय्यक", Telugu:"మీ గ్రామ ఆరోగ్య, పరిశుభ్రత సహాయకుడు", Tamil:"உங்கள் கிராம சுகாதார உதவியாளர்", Gujarati:"તમારા ગામનો આરોગ્ય અને સ્વચ્છતા સહાયક" },
+  greeting:{ English:"Namaste 🙏 I am Saheli. Ask me anything about health, hygiene, water, pregnancy, children, or care for your family. Tap a topic below, or press 🎤 to speak.", Hindi:"नमस्ते 🙏 मैं सहेली हूँ। स्वास्थ्य, स्वच्छता, पानी, गर्भावस्था, बच्चों या परिवार की देखभाल के बारे में कुछ भी पूछें। नीचे किसी विषय पर टैप करें, या बोलने के लिए 🎤 दबाएँ।", Bengali:"নমস্তে 🙏 আমি সহেলি। স্বাস্থ্য, পরিচ্ছন্নতা, জল বা পরিবারের যত্ন নিয়ে যেকোনো কিছু জিজ্ঞাসা করুন। নিচে একটি বিষয়ে ট্যাপ করুন বা বলতে 🎤 চাপুন।", Marathi:"नमस्ते 🙏 मी सहेली आहे. आरोग्य, स्वच्छता, पाणी किंवा कुटुंबाच्या काळजीबद्दल काहीही विचारा. खाली विषयावर टॅप करा किंवा बोलण्यासाठी 🎤 दाबा.", Telugu:"నమస్తే 🙏 నేను సహేలి. ఆరోగ్యం, పరిశుభ్రత గురించి ఏదైనా అడగండి. కింద ఒక అంశంపై నొక్కండి లేదా మాట్లాడటానికి 🎤 నొక్కండి.", Tamil:"வணக்கம் 🙏 நான் சகேலி. உடல்நலம், சுகாதாரம் பற்றி எதையும் கேளுங்கள். கீழே ஒரு தலைப்பை தட்டுங்கள் அல்லது பேச 🎤 அழுத்துங்கள்.", Gujarati:"નમસ્તે 🙏 હું સહેલી છું. આરોગ્ય અને સ્વચ્છતા વિશે કંઈપણ પૂછો. નીચે વિષય પર ટૅપ કરો અથવા બોલવા 🎤 દબાવો." },
+  placeholder:{ English:"Type your question…", Hindi:"अपना सवाल लिखें…", Bengali:"আপনার প্রশ্ন লিখুন…", Marathi:"तुमचा प्रश्न लिहा…", Telugu:"మీ ప్రశ్న రాయండి…", Tamil:"உங்கள் கேள்வியை எழுதுங்கள்…", Gujarati:"તમારો પ્રશ્ન લખો…" },
+  care:{ English:"When to get care", Hindi:"कब मदद लें", Bengali:"কখন সাহায্য নেবেন", Marathi:"कधी मदत घ्यावी", Telugu:"ఎప్పుడు సహాయం పొందాలి", Tamil:"எப்போது உதவி பெற வேண்டும்", Gujarati:"ક્યારે મદદ લેવી" },
+  listen:{ English:"Listen", Hindi:"सुनें", Bengali:"শুনুন", Marathi:"ऐका", Telugu:"వినండి", Tamil:"கேளுங்கள்", Gujarati:"સાંભળો" },
+  emergency:{ English:"Emergency — get help now", Hindi:"आपातकाल — तुरंत मदद लें", Bengali:"জরুরি — এখনই সাহায্য নিন", Marathi:"आणीबाणी — लगेच मदत घ्या", Telugu:"అత్యవసరం — వెంటనే సహాయం పొందండి", Tamil:"அவசரம் — உடனே உதவி பெறுங்கள்", Gujarati:"કટોકટી — તરત મદદ લો" },
+  call108:{ English:"Call 108 (ambulance)", Hindi:"108 पर कॉल करें (एम्बुलेंस)", Bengali:"108 কল করুন (অ্যাম্বুলেন্স)", Marathi:"108 वर कॉल करा (रुग्णवाहिका)", Telugu:"108కు కాల్ చేయండి (అంబులెన్స్)", Tamil:"108ஐ அழைக்கவும் (ஆம்புலன்ஸ்)", Gujarati:"108 પર કૉલ કરો (એમ્બ્યુલન્સ)" },
+  disclaimer:{ English:"Saheli gives general guidance only and is not a doctor. In an emergency, go to the nearest health centre or call 108.", Hindi:"सहेली केवल सामान्य जानकारी देती है, डॉक्टर नहीं है। आपात स्थिति में नज़दीकी स्वास्थ्य केंद्र जाएँ या 108 पर कॉल करें।", Bengali:"সহেলি শুধু সাধারণ পরামর্শ দেয়, ডাক্তার নয়। জরুরি অবস্থায় নিকটবর্তী স্বাস্থ্যকেন্দ্রে যান বা 108 নম্বরে কল করুন।", Marathi:"सहेली फक्त सामान्य माहिती देते, डॉक्टर नाही. आणीबाणीत जवळच्या आरोग्य केंद्रात जा किंवा 108 वर कॉल करा.", Telugu:"సహేలి సాధారణ సమాచారం మాత్రమే ఇస్తుంది, వైద్యుడు కాదు. అత్యవసరంలో 108కు కాల్ చేయండి.", Tamil:"சகேலி பொது வழிகாட்டுதல் மட்டுமே; மருத்துவர் அல்ல. அவசரத்தில் 108ஐ அழைக்கவும்.", Gujarati:"સહેલી માત્ર સામાન્ય માર્ગદર્શન આપે છે, ડૉક્ટર નથી. કટોકટીમાં 108 પર કૉલ કરો." },
+  error:{ English:"Sorry, I could not answer just now. Please check the connection and try again.", Hindi:"क्षमा करें, मैं अभी उत्तर नहीं दे सकी। कृपया दोबारा कोशिश करें।", Bengali:"দুঃখিত, এখন উত্তর দিতে পারিনি। আবার চেষ্টা করুন।", Marathi:"क्षमस्व, आत्ता उत्तर देता आले नाही. पुन्हा प्रयत्न करा.", Telugu:"క్షమించండి, ఇప్పుడు సమాధానం ఇవ్వలేకపోయాను. మళ్ళీ ప్రయత్నించండి.", Tamil:"மன்னிக்கவும், இப்போது பதில் சொல்ல முடியவில்லை. மீண்டும் முயற்சிக்கவும்.", Gujarati:"માફ કરશો, અત્યારે જવાબ આપી શક્યો નહીં. ફરી પ્રયાસ કરો." },
+  consentTitle:{ English:"Please read first", Hindi:"कृपया पहले पढ़ें", Bengali:"অনুগ্রহ করে আগে পড়ুন", Marathi:"कृपया आधी वाचा", Telugu:"దయచేసి ముందుగా చదవండి", Tamil:"தயவு செய்து முதலில் படியுங்கள்", Gujarati:"કૃપા કરીને પહેલા વાંચો" },
+  consentBody:{ English:"Saheli gives general health and hygiene guidance to help you. It is NOT a doctor and does not replace medical care. In an emergency, or for any danger sign, go to the nearest health centre or call 108 right away.", Hindi:"सहेली आपकी मदद के लिए सामान्य स्वास्थ्य और स्वच्छता जानकारी देती है। यह डॉक्टर नहीं है और इलाज की जगह नहीं ले सकती। आपात स्थिति में या किसी खतरे के संकेत पर तुरंत नज़दीकी स्वास्थ्य केंद्र जाएँ या 108 पर कॉल करें।", Bengali:"সহেলি আপনাকে সাহায্য করতে সাধারণ স্বাস্থ্য ও পরিচ্ছন্নতার পরামর্শ দেয়। এটি ডাক্তার নয় এবং চিকিৎসার বিকল্প নয়। জরুরি অবস্থায় বা কোনো বিপদের লক্ষণে সঙ্গে সঙ্গে নিকটবর্তী স্বাস্থ্যকেন্দ্রে যান বা 108 নম্বরে কল করুন।", Marathi:"सहेली तुम्हाला मदत करण्यासाठी सामान्य आरोग्य व स्वच्छता माहिती देते. ती डॉक्टर नाही आणि उपचारांची जागा घेत नाही. आणीबाणीत किंवा कोणत्याही धोक्याच्या लक्षणावर लगेच जवळच्या आरोग्य केंद्रात जा किंवा 108 वर कॉल करा.", Telugu:"సహేలి మీకు సహాయం చేయడానికి సాధారణ ఆరోగ్య, పరిశుభ్రత సమాచారం ఇస్తుంది. ఇది వైద్యుడు కాదు, వైద్య సంరక్షణకు ప్రత్యామ్నాయం కాదు. అత్యవసర పరిస్థితిలో లేదా ఏదైనా ప్రమాద సంకేతం ఉంటే వెంటనే సమీప ఆరోగ్య కేంద్రానికి వెళ్లండి లేదా 108కు కాల్ చేయండి.", Tamil:"சகேலி உங்களுக்கு உதவ பொது சுகாதார ஆலோசனை வழங்குகிறது. இது மருத்துவர் அல்ல, மருத்துவ சிகிச்சைக்கு மாற்று அல்ல. அவசர நிலையில் அல்லது ஏதேனும் ஆபத்து அறிகுறி இருந்தால் உடனே அருகிலுள்ள சுகாதார நிலையத்திற்கு செல்லுங்கள் அல்லது 108ஐ அழைக்கவும்.", Gujarati:"સહેલી તમને મદદ કરવા સામાન્ય આરોગ્ય અને સ્વચ્છતા માહિતી આપે છે. તે ડૉક્ટર નથી અને સારવારનો વિકલ્પ નથી. કટોકટીમાં અથવા કોઈપણ જોખમના સંકેત પર તરત નજીકના આરોગ્ય કેન્દ્રમાં જાઓ અથવા 108 પર કૉલ કરો." },
+  consentNote:{ English:"You can change the language after continuing.", Hindi:"आगे बढ़ने के बाद आप भाषा बदल सकते हैं।", Bengali:"এগিয়ে যাওয়ার পরে আপনি ভাষা পরিবর্তন করতে পারেন।", Marathi:"पुढे गेल्यावर तुम्ही भाषा बदलू शकता.", Telugu:"కొనసాగిన తర్వాత మీరు భాష మార్చవచ్చు.", Tamil:"தொடர்ந்த பிறகு மொழியை மாற்றலாம்.", Gujarati:"આગળ વધ્યા પછી તમે ભાષા બદલી શકો છો." },
+  consentOk:{ English:"I understand — continue", Hindi:"मैं समझ गया — आगे बढ़ें", Bengali:"আমি বুঝেছি — এগিয়ে যান", Marathi:"मला समजले — पुढे जा", Telugu:"నాకు అర్థమైంది — కొనసాగండి", Tamil:"புரிந்தது — தொடரவும்", Gujarati:"હું સમજ્યો — આગળ વધો" },
+};
+function s(key){ const l=langName(state.lang); return (STR[key] && STR[key][l]) || STR[key].English; }
+
+const state = { lang:"English", region:"All India", messages:[], loading:false };
+const $ = (id) => document.getElementById(id);
+function esc(t){ const d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+
+// ---------- Voice: text to speech ----------
+function speak(text){
+  if(!("speechSynthesis" in window) || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=bcp47();
+    const base=u.lang.split("-")[0];
+    const voices=window.speechSynthesis.getVoices()||[];
+    const v=voices.find(x=>x.lang===u.lang)||voices.find(x=>x.lang&&x.lang.startsWith(base));
+    if(v) u.voice=v;
+    window.speechSynthesis.speak(u);
+  } catch(e){}
+}
+if("speechSynthesis" in window){ window.speechSynthesis.onvoiceschanged=()=>{}; }
+
+// ---------- Voice: speech to text ----------
+let recog=null, listening=false;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function updateMic(){ const b=$("mic"); if(!b) return; b.classList.toggle("on", listening); b.textContent = listening ? "■" : "🎤"; }
+function toggleMic(){
+  if(!SR){ return; }
+  if(listening){ try{ recog.stop(); }catch(e){} return; }
+  try {
+    recog=new SR();
+    recog.lang=bcp47();
+    recog.interimResults=false; recog.maxAlternatives=1;
+    listening=true; updateMic();
+    recog.onresult=(e)=>{ $("input").value=(e.results[0][0].transcript||"").trim(); };
+    recog.onerror=()=>{};
+    recog.onend=()=>{ listening=false; updateMic(); const t=$("input").value.trim(); if(t) send(t,{voice:true}); };
+    recog.start();
+  } catch(e){ listening=false; updateMic(); }
+}
+
+// ---------- Disclaimer / consent ----------
+function openModal(){ $("mtitle").textContent="ⓘ  "+s("consentTitle"); $("mbody").textContent=s("consentBody"); $("mnote").textContent=s("consentNote"); $("mok").textContent=s("consentOk"); $("overlay").classList.add("show"); }
+function closeModal(){ $("overlay").classList.remove("show"); try{ localStorage.setItem("saheli_consent","1"); }catch(e){} }
+function consentGiven(){ try{ return localStorage.getItem("saheli_consent")==="1"; }catch(e){ return false; } }
+
+function init(){
+  const ls=$("lang"); LANGUAGES.forEach(l=>{ const o=document.createElement("option"); o.value=l; o.textContent=l; ls.appendChild(o); });
+  const rs=$("region"); REGIONS.forEach(r=>{ const o=document.createElement("option"); o.value=r; o.textContent=r; rs.appendChild(o); });
+  ls.onchange=()=>{ state.lang=ls.value; refreshChrome(); if(state.messages.length===0) render(); if($("overlay").classList.contains("show")) openModal(); };
+  rs.onchange=()=>{ state.region=rs.value; };
+  $("send").onclick=()=>send();
+  $("mic").onclick=toggleMic;
+  $("about").onclick=openModal;
+  $("mok").onclick=closeModal;
+  $("input").addEventListener("keydown", e=>{ if(e.key==="Enter") send(); });
+  if(!SR){ $("mic").style.display="none"; }
+  refreshChrome(); render();
+  if(!consentGiven()) openModal();
+}
+function refreshChrome(){ $("tagline").textContent=s("tagline"); $("input").placeholder=s("placeholder"); $("disc").textContent=s("disclaimer"); }
+
+function render(){
+  const t=$("thread"); t.innerHTML="";
+  if(state.messages.length===0){
+    const w=document.createElement("div"); w.className="welcome";
+    w.innerHTML=`<div class="bubble bot">${esc(s("greeting"))}</div><div class="tiles" id="tiles"></div>`;
+    t.appendChild(w);
+    const tiles=w.querySelector("#tiles");
+    TOPICS.forEach(tp=>{ const b=document.createElement("button"); b.className="tile"; b.disabled=state.loading;
+      b.innerHTML=`<span class="ic">${tp.ic}</span><span class="lb">${esc(tp.lb)}</span>`;
+      b.onclick=()=>send(tp.q); tiles.appendChild(b); });
+  }
+  state.messages.forEach((m,idx)=>{
+    const row=document.createElement("div"); row.className="row "+(m.role==="user"?"right":"");
+    if(m.role==="user"){ row.innerHTML=`<div class="bubble user">${esc(m.text)}</div>`; }
+    else {
+      const tr=TRI[m.triage]||TRI.watch;
+      const label=m.triage_label||tr.en;
+      let html=`<div class="answer"><div class="triage" style="background:${tr.color}22;color:${tr.color}"><span class="tic" style="background:${tr.color}">${tr.ic}</span>${esc(label)}</div>`;
+      if(m.triage==="urgent"){ html+=`<div class="emerg"><div class="et">⚠ ${esc(s("emergency"))}</div><a class="call" href="tel:108">📞 ${esc(s("call108"))}</a></div>`; }
+      html+=`<div class="bubble bot">${esc(m.reply)}</div>`;
+      if(m.steps&&m.steps.length){ html+="<ol class=\"steps\">"+m.steps.map(x=>`<li>${esc(x)}</li>`).join("")+"</ol>"; }
+      if(m.seek_care){ html+=`<div class="seek"><b>${esc(s("care"))}:</b> ${esc(m.seek_care)}</div>`; }
+      if("speechSynthesis" in window){ html+=`<button class="listen" data-i="${idx}">🔊 ${esc(s("listen"))}</button>`; }
+      html+="</div>"; row.innerHTML=html;
+      const lb=row.querySelector(".listen");
+      if(lb){ lb.onclick=()=>{ const parts=[m.reply].concat(m.steps||[]); if(m.seek_care) parts.push(m.seek_care); speak(parts.join(". ")); }; }
+    }
+    t.appendChild(row);
+  });
+  if(state.loading){ const r=document.createElement("div"); r.className="row"; r.innerHTML=`<div class="typing"><span></span><span></span><span></span></div>`; t.appendChild(r); }
+  t.scrollTop=t.scrollHeight;
+}
+
+async function send(text, opts){
+  opts=opts||{};
+  const q=(text!==undefined?text:$("input").value).trim();
+  if(!q||state.loading) return;
+  $("input").value="";
+  state.messages.push({role:"user", text:q});
+  state.loading=true; render();
+  const payload=state.messages.map(m=>m.role==="user"
+    ? { role:"user", content:m.text }
+    : { role:"assistant", content:JSON.stringify({reply:m.reply,triage:m.triage,steps:m.steps,seek_care:m.seek_care}) });
+  try {
+    const res=await fetch("/api/chat",{ method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({ messages:payload, lang:langName(state.lang), region:state.region }) });
+    const out=await res.json();
+    if(out.error) throw new Error(out.error);
+    const a={ role:"assistant", reply:out.reply||"", triage:out.triage||"watch", triage_label:out.triage_label||"", steps:Array.isArray(out.steps)?out.steps:[], seek_care:out.seek_care||"" };
+    state.messages.push(a);
+    if(opts.voice){ const parts=[a.reply].concat(a.steps||[]); if(a.seek_care) parts.push(a.seek_care); speak(parts.join(". ")); }
+  } catch(e){
+    state.messages.push({ role:"assistant", reply:s("error"), triage:"watch", triage_label:"", steps:[], seek_care:"" });
+  } finally {
+    state.loading=false; render();
+  }
+}
+
+init();
+</script>
+</body>
+</html>

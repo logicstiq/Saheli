@@ -1,0 +1,12 @@
+# Netlify configuration for Saheli
+# Tells Netlify where the website is, where the function is, and to send
+# requests for /api/chat to the function.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
